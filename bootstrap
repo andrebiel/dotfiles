@@ -6,7 +6,7 @@ CLAUDE_STATUSLINE_COMMAND='oh-my-posh claude --config ~/.config/oh-my-posh/claud
 HERDR_INTEGRATIONS=(claude codex cursor hermes)
 AI_USAGE_AGENT_LABEL='dev.andrebiel.ai-usage'
 PNPM_VERSION='12.4.1'
-PACKAGES=(zsh ghostty herdr nvim ssh ai-usage)
+PACKAGES=(zsh ghostty herdr nvim ssh ai-usage agents)
 MANAGED_PATHS=(
   .zshenv
   .zprofile
@@ -26,6 +26,10 @@ MANAGED_PATHS=(
   "Library/Application Support/com.mitchellh.ghostty/config"
   Library/LaunchAgents/dev.andrebiel.ai-usage.plist
   .ssh/config
+  .claude/CLAUDE.md
+  .claude_personal/CLAUDE.md
+  .codex/AGENTS.md
+  .gemini/GEMINI.md
 )
 OBSOLETE_MANAGED_PATHS=(
   .p10k.zsh
@@ -399,6 +403,13 @@ managed_source() {
       printf '%s/ai-usage/%s\n' "$DOTFILES_DIR" "$1"
       ;;
     .ssh/config) printf '%s/ssh/%s\n' "$DOTFILES_DIR" "$1" ;;
+    .claude/CLAUDE.md|.claude_personal/CLAUDE.md|.codex/AGENTS.md|.gemini/GEMINI.md)
+      if [[ "$PLATFORM" == linux ]]; then
+        printf '%s/agents-linux/%s\n' "$DOTFILES_DIR" "$1"
+      else
+        printf '%s/agents/%s\n' "$DOTFILES_DIR" "$1"
+      fi
+      ;;
     "Library/Application Support/com.mitchellh.ghostty/config")
       printf '%s/ghostty/%s\n' "$DOTFILES_DIR" "$1"
       ;;

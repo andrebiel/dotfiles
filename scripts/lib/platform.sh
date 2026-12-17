@@ -43,12 +43,13 @@ select_platform() {
   export DOTFILES_PLATFORM="$PLATFORM"
   export PATH="$HOME/.local/bin:$PATH"
   if [[ "$PLATFORM" == linux ]]; then
-    PACKAGES=(zsh nvim ssh herdr-linux)
+    PACKAGES=(zsh nvim ssh herdr-linux agents-linux)
     MANAGED_PATHS=(.zshenv .zprofile .zshrc .config/zsh/homebrew.zsh .config/zsh/environment.sh
       .config/oh-my-posh/base.omp.json .config/oh-my-posh/shell.omp.json
       .config/oh-my-posh/claude.omp.json .config/nvim/init.lua .ssh/config
       .config/herdr/config.toml .local/bin/herdr-fuzzy-open
-      .local/bin/herdr-open-project)
+      .local/bin/herdr-open-project .claude/CLAUDE.md .claude_personal/CLAUDE.md
+      .codex/AGENTS.md .gemini/GEMINI.md)
   fi
 }
 
