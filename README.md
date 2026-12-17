@@ -414,6 +414,14 @@ Online quota checks happen when the dashboard opens or when `r` is pressed.
 Cached data lives under `~/Library/Caches/ai-usage/`; prompts and responses are
 never copied into that cache.
 
+## Global agent rules
+
+`agents/` (macOS) and `agents-linux/` (Linux) link the same global rules into
+`~/.claude/CLAUDE.md`, `~/.claude_personal/CLAUDE.md` (the `claudep` alias),
+`~/.codex/AGENTS.md`, and `~/.gemini/GEMINI.md` (Antigravity). The four files in
+a package are identical; edit all of them together. The Linux copy adds the
+headless Playwright browser note for Stanis.
+
 SSH keys, `known_hosts`, per-machine SSH hosts in `~/.ssh/config.d/`,
 Conductor-generated configuration, VPN domains and nameservers, OAuth files,
 histories, backups, and rendered secrets are intentionally not tracked.
